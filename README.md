@@ -511,6 +511,16 @@ The steps that matter most for reading the results:
 
 Every table the notebook writes goes to the `diagnostics` folder next to the runs as a CSV with the date in its name, and every chart as a PNG.
 
+On December 3, 2026 the messages of some commits were corrected. Git gives a corrected commit a new identifier. The files of each commit are unchanged. The notebook printed the identifiers of that time. The table gives the present identifier of each.
+
+| Printed in the notebook | Present identifier | Commit |
+|---|---|---|
+| `25a6b52` | `e4d5536` | Add delivery check for the weighted meter graph |
+| `4a91070` | `4e2c97d` | Add masked forecasting on the time-indexed graph |
+| `365037a` | `71b56f9` | Add leakage test for masked runs on the time-indexed graph |
+| `071a4a5` | `593b990` | Add TAGConv layer |
+| `33d27f7` | `45c8409` | Add the figures file read by Step 116 |
+| `9e9c093` | `3f13f46` | Add scoring of the physics baseline alone |
 
 ## Data facts the code relies on
 
