@@ -467,7 +467,27 @@ python checks/main_coveragecheck.py --run-dir data/processed/models/gcn_full_aw0
 
 ## The notebook
 
-`socal_train.ipynb` is the Colab notebook of the project (see Links). It is kept on Colab and is not stored in this repo. It holds every step in order, from the first checks to the freeze note and the three steps after it, each as a text cell that says why the step is needed and a code cell that runs it and stops on the first failed check. The steps that matter most for reading the results:
+`socal_train.ipynb` is the Colab notebook of the project (see Links). It is kept on Colab and is not stored in this repo. It holds every step in order, from the first checks to the freeze note and the three steps after it, each as a text cell that says why the step is needed and a code cell that runs it and stops on the first failed check.
+
+The notebook has four sections. Each section and each subsection opens with a text cell that says what it is for and lists its steps.
+
+| Section | Title | Steps |
+|---|---|---|
+| I | Overview and Setup | 1 to 4 |
+| II | Exploratory Experiments | 5 to 68 |
+| II.A | First Models and First Scoring on the Fixed Graph | 5 to 25 |
+| II.B | The Time-Indexed Meter Graph | 26 to 44 |
+| II.C | Physics Inputs | 45 to 52 |
+| II.D | Neighbor-Angle Input | 53 to 68 |
+| III | Main Experiments | 69 to 138 |
+| III.A | Checks on the Graph, the Data and the 13 Days | 69 to 80 |
+| III.B | Graph Alternatives Experiment | 81 to 119 |
+| III.C | Baselines and Architecture Comparison | 120 to 138 |
+| IV | Final Results and Closing of the Record | 139 to 145 |
+| IV.A | Final Results | 139 to 141 |
+| IV.B | Closing Record and Supplements | 142 to 145 |
+
+The steps that matter most for reading the results:
 
 | Step | What it does |
 |---|---|
@@ -511,7 +531,11 @@ Established by the scripts in `checks/`, which can be rerun with `--data-dir ../
 - The angle from one slot to the next rotates by tens of degrees, since the grid frequency is never exactly 60 Hz and ten seconds of a small offset is a large angle. Persistence's median angle residual is about 47 degrees; the learned models' is about 11.
 - From July 29, 2025, egauge_3's current ran at 115 to 135 A against a usual 45 A until August 11, and egauge_20's at 42 A against a usual 4 to 7 A for a shorter time, both starting together, with readings present, angles accepted, and frequency normal (`main_channelcheck.py`). The cause is not logged. In the inspected GCN windows (`main_forecastcheck.py`), the forecasts pulled the elevated current toward its usual level, producing larger residuals than persistence. The cause of the sustained current change is not established.
 
-## Files
+## Appendix: Repository Files
+
+Every file of the repository, with what it does. The first table holds the files and folders of the root folder. The second table holds the check scripts of the `checks/` folder, one row per script.
+
+### Files and folders of the root folder
 
 | File | Purpose |
 |------|---------|
@@ -534,6 +558,11 @@ Established by the scripts in `checks/`, which can be rerun with `--data-dir ../
 | `socal_physicsscore.py` | Physics scoring helper functions, built on `socal_score.py` |
 | `main_signsearch.py` | Tests every sign combination of a configuration's current measurements on training weeks, with usable-count, repeatability and rank safeguards |
 | `caltech_utils/` | Caltech's `utils` folder, unchanged: graph and admittance code |
+| `caltech_utils/global_param.py` | Caltech's global settings, unchanged: the folder paths of the dataset and shared constants |
+| `caltech_utils/math_utils.py` | Caltech's matrix helpers, unchanged: block matrices, permutations and the Kron reduction of an admittance matrix |
+| `caltech_utils/phasor_utils.py` | Caltech's phasor code, unchanged: zero crossings, RMS, frequency and harmonics by FFT, and the alignment of phasors across meters |
+| `caltech_utils/topology.py` | Caltech's network code, unchanged: reads the network files, builds the graph and the electrical graph, and computes the admittance matrices of lines and transformers |
+| `caltech_utils/utils.py` | Caltech's general helpers, unchanged: reading and writing time series as CSV and Parquet files, and table utilities |
 | `main_features.py` | Feature export main script |
 | `socal_features.py` | Feature export helper functions |
 | `main_latefeatures.py` | Writes the late-capture files `<YYYY-MM>_late.npz` the neighbor-angle input needs, and prints where the input is available |
@@ -564,4 +593,56 @@ Established by the scripts in `checks/`, which can be rerun with `--data-dir ../
 | `meters.txt` | The 22 meters, one per line |
 | `requirements.txt` | Python packages |
 | `topology/` | Caltech's network description, breaker status files, change logs |
-| `checks/` | One-off scripts, each a single file run from the repo root: the data-fact checks above; `main_physics_events.py` (physics residual against the events); `main_freqcheck.py` (channel frequency against the voltage); `main_graphcheck.py` (graph consistency and drawing); `main_metergraphcheck.py` (the meter graph against `graph.json`, and that the training code loads it); `main_residualcheck.py` (model residual distributions against persistence per channel); `main_alarmcheck.py` (where a run's alarms come from on a block); `main_channelcheck.py` (one meter day by day: current level, data quality, residuals); `main_forecastcheck.py` (what the model forecast, in physical units, over chosen windows); `main_scoreview.py` (the primary and grid score files side by side); `main_maskcheck.py` (a masked run forecasts hidden meters from their neighbors, not from their own history); `main_maskalarmcheck.py` (where a run's quiet-block exceedances come from, under its frozen thresholds); `main_topologyaudit.py` (the fixed graph against the switch records over the whole record); `main_metergraphscheck.py` (the time-indexed meter graph: periods, lookup, timing rule, blocks, rebuild); `main_dynamicgraphcheck.py` (the time-indexed graph integration in the training code); `main_neighborcheck.py` (whether a trained graph model's forecasts respond to its neighbors' histories, with an angle summary); `main_summary.py` (plain-language summary of one or more scored runs from their score files, with `--plot` figures: detection grid, quiet-block false alarms, delays); `main_coveragecheck.py` (empirical coverage of a run's saved thresholds on every scored block, roles kept apart, counts beside every rate); `main_physicsdaily.py` (physics results day by day, with folder comparison); `main_physicsterms.py` (physics residual by term and hour, objective verified, two solvers); `main_anglecheck.py` (alignment reasons, within-meter phase separations, cross-meter angles against a reference, same-node pairs); `main_timingcheck.py` (aligned-angle deviation by capture offset, and the alignment steps traced from the raw rows); `main_offsettriggers.py` (which meter caused each slot the capture-time filter rejected, with only-trigger counts); `main_eventoverlap.py` (filtered against unfiltered physics results inside and outside a device's logged open-switch interval, with the late meters, dropped readings and recovered slots counted); `main_graphdelivery.py` (the time-indexed graph reaches the model, on the real file and on fixtures); `main_breakerdata.py` (the breaker records of egauge_3 and egauge_4 against their own measurements); `main_islandcheck.py` (why a meter is isolated in the meter graph); `main_ch146.py` and `main_logtime.py` (the operator log's times against the readings); `main_sendergate.py` (tests of sender gating before training); `main_electricalcheck.py` (the electrical edge weights before training); `main_weighteddelivery.py` (the model receives the electrical weights); `main_maskedtimeline.py` (masked forecasting on the time-indexed graph before training); `main_maskedleakcheck.py` (leakage test on a trained masked run); `main_neighboravail.py` (how often a meter's neighbors have no usable history); `main_angdiffcheck.py` (the neighbor angle difference input); `main_latealigncheck.py` (the late-capture files against the processed tables); `main_physicsinputcheck.py` (the safeguards around the physics inputs); `main_runcompare.py` (saved runs compared before they are reused in a new comparison); `main_exclusioncheck.py` (regression test of the sensitivity exclusion); `main_senscompare.py` (a run's sensitivity files against its primary files); `step116_printed_figures.json` (run times and memory figures printed by earlier steps, read by Step 116) |
+| `checks/` | The check scripts, listed one by one in the next table |
+| `README.md` | This file |
+| `.gitignore` | The files git leaves out of the repository, such as the downloaded data and the credentials file |
+
+### Check scripts of the `checks/` folder
+
+Each script is a single file, run from the root folder of the repository. The scripts read data and print results. They train no model.
+
+| File | Purpose |
+|------|---------|
+| `checks/main_alarmcheck.py` | Where a run's alarms come from on a block. |
+| `checks/main_angdiffcheck.py` | The neighbor angle difference input. |
+| `checks/main_anglecheck.py` | Alignment reasons, within-meter phase separations, cross-meter angles against a reference, same-node pairs. |
+| `checks/main_breakerdata.py` | The breaker records of egauge_3 and egauge_4 against their own measurements. |
+| `checks/main_ch146.py` | Log-time check on breaker cb_146: the current of egauge_7 per minute around the logged opening and closing. |
+| `checks/main_channelcheck.py` | One meter day by day: current level, data quality, residuals. |
+| `checks/main_clocks.py` | Clock consistency across meters: the gap in each meter's readings nearest to known moments, against the logged time. |
+| `checks/main_coveragecheck.py` | Empirical coverage of a run's saved thresholds on every scored block, roles kept apart, counts beside every rate. |
+| `checks/main_dst.py` | Daylight saving check: whether the meter timestamps follow local clock time or fixed standard time. |
+| `checks/main_dynamicgraphcheck.py` | The time-indexed graph integration in the training code. |
+| `checks/main_electricalcheck.py` | The electrical edge weights before training. |
+| `checks/main_eventoverlap.py` | Filtered against unfiltered physics results inside and outside a device's logged open-switch interval, with the late meters, dropped readings and recovered slots counted. |
+| `checks/main_exclusioncheck.py` | Regression test of the sensitivity exclusion. |
+| `checks/main_forecastcheck.py` | What the model forecast, in physical units, over chosen windows. |
+| `checks/main_freqcheck.py` | Channel frequency against the voltage. |
+| `checks/main_graphcheck.py` | Graph consistency and drawing. |
+| `checks/main_graphdelivery.py` | The time-indexed graph reaches the model, on the real file and on fixtures. |
+| `checks/main_islandcheck.py` | Why a meter is isolated in the meter graph. |
+| `checks/main_latealigncheck.py` | The late-capture files against the processed tables. |
+| `checks/main_logtime.py` | Log-time check: whether the September 2023 logged events show in the readings at the logged minute or one hour earlier. |
+| `checks/main_maskalarmcheck.py` | Where a run's quiet-block exceedances come from, under its frozen thresholds. |
+| `checks/main_maskcheck.py` | A masked run forecasts hidden meters from their neighbors, not from their own history. |
+| `checks/main_maskedleakcheck.py` | Leakage test on a trained masked run. |
+| `checks/main_maskedtimeline.py` | Masked forecasting on the time-indexed graph before training. |
+| `checks/main_metergraphcheck.py` | The meter graph against `graph.json`, and that the training code loads it. |
+| `checks/main_metergraphscheck.py` | The time-indexed meter graph: periods, lookup, timing rule, blocks, rebuild. |
+| `checks/main_neighboravail.py` | How often a meter's neighbors have no usable history. |
+| `checks/main_neighborcheck.py` | Whether a trained graph model's forecasts respond to its neighbors' histories, with an angle summary. |
+| `checks/main_offsettriggers.py` | Which meter caused each slot the capture-time filter rejected, with only-trigger counts. |
+| `checks/main_physics_events.py` | Physics residual against the events. |
+| `checks/main_physicsdaily.py` | Physics results day by day, with folder comparison. |
+| `checks/main_physicsinputcheck.py` | The safeguards around the physics inputs. |
+| `checks/main_physicsterms.py` | Physics residual by term and hour, objective verified, two solvers. |
+| `checks/main_residualcheck.py` | Model residual distributions against persistence per channel. |
+| `checks/main_runcompare.py` | Saved runs compared before they are reused in a new comparison. |
+| `checks/main_scoreview.py` | The primary and grid score files side by side. |
+| `checks/main_sendergate.py` | Tests of sender gating before training. |
+| `checks/main_senscompare.py` | A run's sensitivity files against its primary files. |
+| `checks/main_summary.py` | Plain-language summary of one or more scored runs from their score files, with `--plot` figures: detection grid, quiet-block false alarms, delays. |
+| `checks/main_timingcheck.py` | Aligned-angle deviation by capture offset, and the alignment steps traced from the raw rows. |
+| `checks/main_topologyaudit.py` | The fixed graph against the switch records over the whole record. |
+| `checks/main_weighteddelivery.py` | The model receives the electrical weights. |
+| `checks/step116_printed_figures.json` | Run times and memory figures printed by earlier steps, read by Step 116. |
