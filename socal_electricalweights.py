@@ -18,7 +18,7 @@
 #              connected pair of meters is coupled through the electrical
 #              network, so that the weight can replace the 1.0.
 #
-#              The construction, as the reviewers specified it:
+#              The construction, as planned in advance:
 #                1. Terminal blocks. graph.json gives every line and
 #                   transformer a 6x6 block in siemens: the currents at the
 #                   three phases of its two ends as a function of the

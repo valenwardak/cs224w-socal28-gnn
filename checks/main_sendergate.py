@@ -18,7 +18,7 @@
 #              fixtures and on the real graph first. Nothing is trained,
 #              scored or written to a run folder.
 #
-#              The cases, with the names the reviewers agreed:
+#              The cases, with the names fixed in advance:
 #                R  the availability rule: a hand-built fixture; the torch
 #                   rule against its NumPy copy and against the pipeline's
 #                   own rule (socal_modeldata.window_starts with the target

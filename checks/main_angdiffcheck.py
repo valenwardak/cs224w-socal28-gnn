@@ -330,7 +330,7 @@ def check_real_graph(path):
         assert A[k][a, b] == 1 and A[k][b, a] == 1, (k, e)
     # Say
     print(f"real graph: {len(A)} edge sets with {[int(a.sum() // 2) for a in A]} edges; first edge of each set joins neighbors: ok")
-    # Structural eligibility, printed for comparison with the reviewers' table
+    # Structural eligibility, printed for comparison with the table made in advance
     elig = sa.structural_eligibility(tl, body["meters"], meters, channels)
     # Print
     sa.print_eligibility(elig, meters)

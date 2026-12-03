@@ -35,7 +35,7 @@
 #                                      permits it and it has a valid
 #                                      target in the window. Fixed graph
 #                                      only. This module is not used.
-#                "available_neighbor"  the rule the reviewers agreed on. A
+#                "available_neighbor"  the rule fixed in advance. A
 #                                      target (window, meter, channel,
 #                                      magnitude or angle) is eligible
 #                                      when all of these hold:

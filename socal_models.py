@@ -116,8 +116,8 @@
 #              of the first masked trial and the default, so that
 #              trial's checkpoints load and behave as they did: a
 #              permitted meter with a valid target, on a fixed graph
-#              only. "available_neighbor" is the rule the reviewers
-#              agreed on after the graph diagnostics: a permitted meter
+#              only. "available_neighbor" is the rule fixed in advance
+#              after the graph diagnostics: a permitted meter
 #              with a valid target and at least one neighbor that has
 #              usable history in the window, under the edge set in
 #              force for the window. The hidden meter's own history

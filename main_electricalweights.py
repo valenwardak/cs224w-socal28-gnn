@@ -7,7 +7,7 @@
 #
 # Purpose:     Write a copy of the time-indexed meter graph in which every
 #              edge carries an electrical weight instead of 1.0, and print
-#              the report the reviewers asked for before any model is
+#              the report planned in advance, before any model is
 #              trained on it.
 #
 #              Why it exists: the course staff's milestone feedback asked
@@ -377,7 +377,7 @@ def build(args):
 
 
 def print_report(result, args):
-    """Print the report the reviewers asked for before any training on the weighted graph."""
+    """Print the report planned in advance, before any training on the weighted graph."""
     # Shorthand
     notes, body, names = result["notes"], result["body"], result["names"]
     # Settings
